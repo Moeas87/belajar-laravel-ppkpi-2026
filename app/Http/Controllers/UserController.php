@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class UserController extends Controller
 {
@@ -38,6 +39,7 @@ class UserController extends Controller
         ]);
 
         user::create($validated);
+        toast('User berhasil ditambahkan', 'Success');
         return redirect()->route('user.index')->with('success', 'User berhasil ditambahkan');
     }
 
